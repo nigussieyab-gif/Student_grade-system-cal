@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Grade Calculator</title>
+
+    <style>
+        body {
+            background: #eeeeff;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            width: 300px;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 7px;
+            width: 80%;
+        }
+
+        button {
+            background: purple;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            cursor: pointer;
+        }
+
+        h2 {
+            color: purple;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Student Grade Calculator</h2>
+
+<input type="text" id="name" placeholder="Student Name">
+
+<input type="number" id="math" placeholder="Mathematics Grade">
+
+<input type="number" id="physics" placeholder="Physics Grade">
+
+<input type="number" id="geography" placeholder="Geography Grade">
+
+<input type="number" id="history" placeholder="History Grade">
+
+<br><br>
+
+<button onclick="calculate()">Calculate GPA</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function calculate() {
+
+    let name = document.getElementById("name").value;
+    let math = Number(document.getElementById("math").value);
+    let physics = Number(document.getElementById("physics").value);
+    let geography = Number(document.getElementById("geography").value);
+    let history = Number(document.getElementById("history").value);
+
+    if (name.trim() == "" ||
+        document.getElementById("math").value == "" ||
+        document.getElementById("physics").value == "" ||
+        document.getElementById("geography").value == "" ||
+        document.getElementById("history").value == "") {
+
+        document.getElementById("result").innerHTML =
+        "Please fill all information!";
+        return;
+    }
+
+    if (math < 0  math > 100 
+        physics < 0  physics > 100 
+        geography < 0  geography > 100 
+        history < 0 || history > 100) {
+
+        document.getElementById("result").innerHTML =
+        "Grades must be between 0 and 100!";
+        return;
+    }
+
+    let total = math + physics + geography + history;
+    let average = total / 4;
+    let gpa = average / 25;
+
+    let performance;
+
+    if (average >= 70) {
+        performance = "GOOD";
+    }
+    else if (average >= 50) {
+        performance = "MIDDLE";
+    }
+    else {
+        performance = "BAD";
+    }
+
+    document.getElementById("result").innerHTML =
+
+    "<h3>Student Report</h3>" +
+    "Name: " + name + "<br>" +
+    "Mathematics: " + math + "<br>" +
+    "Physics: " + physics + "<br>" +
+    "Geography: " + geography + "<br>" +
+    "History: " + history + "<br><br>" +
+
+    "Total: " + total + "<br>" +
+    "Average: " + average.toFixed(2) + "<br>" +
+    "GPA: " + gpa.toFixed(2) + "<br>" +
+    "Performance: " + performance;
+
+}
+
+</script>
+
+</body>
+</html>
